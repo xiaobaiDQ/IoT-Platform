@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-cyber-dark text-gray-100 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(0, 212, 255, 0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 50%, rgba(168, 85, 247, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0e1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1a2340;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00d4ff44;
+  }
+}
+
+@layer components {
+  /* ── Cards ── */
+  .cyber-card {
+    @apply bg-cyber-panel border border-cyber-border rounded-xl p-4 md:p-6
+           shadow-lg transition-all duration-300 relative overflow-hidden;
+  }
+  .cyber-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,212,255,0.4), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cyber-card:hover {
+    @apply border-cyber-blue/40;
+    box-shadow: 0 0 8px rgba(0,212,255,0.15), 0 0 30px rgba(0,212,255,0.08);
+  }
+  .cyber-card:hover::before {
+    opacity: 1;
+  }
+
+  /* ── Stat card (big numbers) ── */
+  .cyber-stat-card {
+    @apply cyber-card text-center py-5;
+    background: linear-gradient(145deg, #0f1628 0%, #0d1220 100%);
+  }
+
+  /* ── Inputs ── */
+  .cyber-input {
+    @apply w-full bg-cyber-deeper border border-cyber-border rounded-lg px-3 py-2.5
+           text-gray-100 placeholder-gray-500
+           focus:outline-none focus:border-cyber-blue focus:shadow-neon-blue
+           transition-all duration-300 text-sm md:text-base;
+  }
+
+  /* ── Buttons ── */
+  .cyber-btn {
+    @apply px-4 py-2.5 rounded-lg font-medium text-sm
+           transition-all duration-300 cursor-pointer
+           disabled:opacity-50 disabled:cursor-not-allowed
+           min-h-[44px] min-w-[44px];
+  }
+
+  .cyber-btn-primary {
+    @apply cyber-btn bg-cyber-blue/20 border border-cyber-blue text-cyber-blue
+           hover:bg-cyber-blue/30 hover:shadow-neon-blue active:scale-95;
+  }
+
+  .cyber-btn-danger {
+    @apply cyber-btn bg-red-500/20 border border-red-500 text-red-400
+           hover:bg-red-500/30 hover:shadow-neon-pink active:scale-95;
+  }
+
+  .cyber-btn-purple {
+    @apply cyber-btn bg-cyber-purple/20 border border-cyber-purple text-cyber-purple
+           hover:bg-cyber-purple/30 hover:shadow-neon-purple active:scale-95;
+  }
+
+  .cyber-btn-green {
+    @apply cyber-btn bg-cyber-green/20 border border-cyber-green text-cyber-green
+           hover:bg-cyber-green/30 hover:shadow-neon-green active:scale-95;
+  }
+
+  /* ── Labels & text ── */
+  .cyber-label {
+    @apply block text-xs uppercase tracking-wider text-gray-400 mb-1.5;
+  }
+
+  .cyber-glow-text {
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5), 0 0 20px rgba(0, 212, 255, 0.2);
+  }
+
+  .cyber-glow-purple {
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 20px rgba(168, 85, 247, 0.2);
+  }
+
+  .cyber-divider {
+    @apply border-t border-cyber-border/50 my-4;
+  }
+
+  /* ── HUD grid background ── */
+  .cyber-grid-bg {
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* ── Scan-line overlay (subtle) ── */
+  .cyber-scanlines::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 212, 255, 0.01) 2px,
+      rgba(0, 212, 255, 0.01) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── Status dot animation ── */
+  @keyframes status-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
+    50% { box-shadow: 0 0 0 6px rgba(0,255,136,0); }
+  }
+  .status-online {
+    animation: status-pulse 2s ease-in-out infinite;
+  }
+}

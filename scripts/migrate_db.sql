@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS device_data CASCADE;
+DROP TABLE IF EXISTS device_fields CASCADE;
